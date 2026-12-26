@@ -23,10 +23,10 @@ def main() -> int:
     sln = open(os.path.join(ROOT, "CardMakerPro.slnx"), encoding="utf-8").read()
     listed = set(re.findall(r'<File Path="([^"]+)"', sln))
     projects = [os.path.dirname(p) + "/" for p in re.findall(r'<Project Path="([^"]+)"', sln)]
-    files = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-                           cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+    files = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           cwd=ROOT, capture_output=True, encoding="utf-8", check=True).stdout.split("\0")
     missing = sorted(f for f in files
-                     if f not in listed and f != "CardMakerPro.slnx" and not f.startswith("Examples/") and not any(f.startswith(p) for p in projects))
+                     if f and f not in listed and f != "CardMakerPro.slnx" and not f.startswith("Examples/") and not any(f.startswith(p) for p in projects))
     gone = sorted(f for f in listed if not os.path.exists(os.path.join(ROOT, f)))
     for f in missing:
         print("not in the solution:", f)

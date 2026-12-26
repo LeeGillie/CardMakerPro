@@ -2,8 +2,8 @@
 
 ## Before the first release
 
-- [x] A file written by the program opens in MakeIt (Lee, 2026-12-26). Still to do: engrave one card, and
-      check Thickness reads 4.88 when it opens.
+- [x] A file written by the program opens in MakeIt (Lee, 2026-12-26). Cards engraved from its files came out
+      well (photographs in Examples/Samples). Still to do: check Thickness reads 4.88 when it opens.
 - [ ] Import the material file in MakeIt 3.0.8 and check it sets Thickness to 4.88.
 - [ ] Print the jig, fit it, and check its slot positions. They were worked out from cards measured in
       the MakerWorld jig, not from a print of this one.
