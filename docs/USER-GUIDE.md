@@ -126,6 +126,14 @@ Import). After that, picking *Black Anodized Cards 0.18mm in 6-Card Jig* sets th
 | Time per dot / speed | 100 µs | 250 mm/s |
 | Passes | 1 | 1 |
 
+They were chosen by engraving test patches on real cards. This is the first test card:
+
+![Gray test patches engraved with different settings](images/gray-test.jpg)
+
+Rows A to D try four resolutions with four dot times, E tries power, F frequency, and G the way grays are
+broken into dots. Most patches wash out: their middle grays turn nearly white. A good one keeps its steps
+apart and its ball round. The final settings and the tone curve were measured on later cards.
+
 The tone curve belongs to these settings. Change the power, dots or resolution in MakeIt and the grays
 will come out wrong.
 

@@ -33,7 +33,9 @@
   </Folder>
   <Folder Name="/docs/images/">
     <File Path="docs/images/calibrate.png" />
+    <File Path="docs/images/cards-in-jig.jpg" />
     <File Path="docs/images/editor.png" />
+    <File Path="docs/images/gray-test.jpg" />
     <File Path="docs/images/jig.jpg" />
     <File Path="docs/images/lettering.png" />
     <File Path="docs/images/main.png" />

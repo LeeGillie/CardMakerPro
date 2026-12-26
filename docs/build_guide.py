@@ -50,6 +50,7 @@ table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9
 th, td { border: 0.6pt solid #c4cad6; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #eef1f8; }
 tr { break-inside: avoid; }
+p img { display: block; width: 100%; break-inside: avoid; }
 hr { display: none; }
 a { color: #2b4bb8; text-decoration: none; }
 .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -134,6 +135,13 @@ def build_html(md_text: str, version: str) -> str:
     # The Markdown's own title becomes the cover; parts start on a new page.
     body = re.sub(r"<h1[^>]*>.*?</h1>", "", body, count=1, flags=re.S)
     body = re.sub(r'<h2 id="(part-[^"]*)">', r'<h2 id="\1" class="part">', body)
+
+    # The page is printed from a temporary folder, so the guide's pictures travel inside it.
+    def embed(m: re.Match) -> str:
+        path = os.path.join(os.path.dirname(SOURCE), m.group(1))
+        kind = "png" if path.lower().endswith(".png") else "jpeg"
+        return 'src="data:image/%s;base64,%s"' % (kind, base64.b64encode(open(path, "rb").read()).decode())
+    body = re.sub(r'src="(images/[^"]+)"', embed, body)
 
     toc = []
     for level, ident, title in re.findall(r'<h([23])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>', body, flags=re.S):

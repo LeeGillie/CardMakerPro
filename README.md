@@ -1,4 +1,4 @@
-![Card Maker Pro](artwork/splash-1920x1080.png)
+![Six finished cards in the jig on the laser's bed](docs/images/cards-in-jig.jpg)
 
 # Card Maker Pro
 
@@ -7,6 +7,9 @@
 Photo-quality engraved cards on black anodized aluminum, six at a time, for the UV laser of a
 **WeCreat Lumos Ultra**. Load your pictures, add lettering and a QR code if you want them, fill the
 six slots, and write a MakeIt project that is ready to run.
+
+The cards above are real ones, engraved from the [Samples](Examples/Samples) tray, except the last, which
+is the back of a set of club cards. Close-up photographs of each are in the same folder.
 
 ![The six-card tray](docs/images/main.png)
 
