@@ -52,8 +52,12 @@
     <File Path="packaging/README.txt" />
     <File Path="packaging/RELEASE-FOOTER.md" />
     <File Path="packaging/install-menu-entry.sh" />
+    <File Path="packaging/linux-setup.sh" />
     <File Path="packaging/make_bundle.py" />
+    <File Path="packaging/make_dmg.sh" />
+    <File Path="packaging/make_linux_installer.sh" />
     <File Path="packaging/release_notes.py" />
+    <File Path="packaging/windows-setup.iss" />
   </Folder>
   <Folder Name="/tools/">
     <File Path="tools/check_solution.py" />

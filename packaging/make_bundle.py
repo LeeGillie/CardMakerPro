@@ -139,8 +139,9 @@ def stage(rid: str, version: str, binary: str, guide: str | None, folder: str) -
     write_text(os.path.join(ROOT, "SAFETY.md"), os.path.join(folder, "SAFETY.txt"), newline)
     write_text(os.path.join(ROOT, "THIRD-PARTY-NOTICES.md"), os.path.join(folder, "THIRD-PARTY-NOTICES.txt"), newline)
     # Example cards. The MakeIt files are left out: each is tens of megabytes, holds nothing the tray
-    # does not, and belongs to one jig's positions. The release has them as a separate download.
-    shutil.copytree(os.path.join(ROOT, "Examples"), os.path.join(folder, "Examples"), ignore=shutil.ignore_patterns("*.wws", "Thumbs.db", ".DS_Store"))
+    # does not, and belongs to one jig's positions. The release has them as a separate download, along with
+    # the large photographs of finished cards.
+    shutil.copytree(os.path.join(ROOT, "Examples"), os.path.join(folder, "Examples"), ignore=shutil.ignore_patterns("*.wws", "* - finished card.jpg", "Thumbs.db", ".DS_Store"))
     if guide:
         shutil.copy2(guide, os.path.join(folder, GUIDE))
     return executables

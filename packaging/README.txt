@@ -56,7 +56,11 @@ Keep the files together in this CardMakerPro folder, somewhere you can
 write to: Documents, your home folder, or a tools folder all work. Avoid
 C:\Program Files on Windows: the program cannot update itself there.
 
-UNZIP FIRST. On Windows, right-click the zip, choose "Extract All...", and
+THIS IS ALSO THE FOLDER THE INSTALLERS MAKE. If you used Setup or the Mac disk
+image, there is nothing to unzip and the menu entry is already there: skip to
+THE LASER below.
+
+IF YOU DOWNLOADED THE ZIP, UNZIP IT FIRST. On Windows, right-click the zip, choose "Extract All...", and
 pick where the folder should go. Double-clicking a zip only shows what is
 inside it, and the program cannot run from there.
 
@@ -156,7 +160,10 @@ preferences, your jig calibration and your saved layouts here:
 REMOVING IT
 -----------
 
-On Windows, first run   CardMakerPro.exe --unregister   in this folder, so
+Installed with Setup? Windows: Settings > Apps. Linux: run ./uninstall.sh in
+this folder. Mac: drag the Card Maker Pro folder to the Trash.
+
+Used the zip? On Windows, first run   CardMakerPro.exe --unregister   in this folder, so
 Windows stops opening .cardtray files with it. Then delete this folder (on a
 Mac, CardMakerPro.app). Your calibration stays in
 the folder above until you delete that too. On Linux, run

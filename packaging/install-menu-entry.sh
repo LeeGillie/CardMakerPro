@@ -2,7 +2,8 @@
 # Adds Card Maker Pro to your desktop's application menu, for your user only. Nothing needs root.
 #
 #   ./install-menu-entry.sh            add it (run again after moving this folder)
-#   ./install-menu-entry.sh --remove   take it out again
+#   ./install-menu-entry.sh --desktop  and put a shortcut on the desktop as well
+#   ./install-menu-entry.sh --remove   take both out again
 #
 # The program runs perfectly well without this; it only saves opening a terminal.
 
@@ -11,9 +12,12 @@ here=$(cd "$(dirname "$0")" && pwd)
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 mime="${XDG_DATA_HOME:-$HOME/.local/share}/mime"
 entry="$apps/card-maker-pro.desktop"
+desk=$(command -v xdg-user-dir >/dev/null 2>&1 && xdg-user-dir DESKTOP || echo "$HOME/Desktop")
+[ "$desk" = "$HOME" ] && desk="$HOME/Desktop"      # what xdg-user-dir says when there is none
+shortcut="$desk/card-maker-pro.desktop"
 
 if [ "$1" = "--remove" ]; then
-    rm -f "$entry" "$mime/packages/card-maker-pro.xml"
+    rm -f "$entry" "$shortcut" "$mime/packages/card-maker-pro.xml"
     command -v update-mime-database >/dev/null 2>&1 && update-mime-database "$mime" >/dev/null 2>&1 || true
     echo "Removed $entry"
     exit 0
@@ -50,4 +54,11 @@ command -v update-mime-database >/dev/null 2>&1 && update-mime-database "$mime" 
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1 || true
 
 echo "Card Maker Pro is now in your application menu."
+if [ "$1" = "--desktop" ] && [ -d "$desk" ]; then
+    cp "$entry" "$shortcut"
+    chmod 755 "$shortcut"
+    # GNOME asks before starting a desktop file it does not know; this is the answer.
+    command -v gio >/dev/null 2>&1 && gio set "$shortcut" metadata::trusted true >/dev/null 2>&1 || true
+    echo "There is a shortcut on your desktop. If it will not start, right-click it and choose Allow Launching."
+fi
 echo "If you move this folder, run this script again from its new place."

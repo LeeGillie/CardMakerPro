@@ -4,6 +4,8 @@ What changed in each version, newest first. The program shows this file under **
 
 ## 0.1.1 (2026-12-26)
 
+- **Installers** for Windows, Mac and Linux: a Start menu or application menu entry, a desktop shortcut on
+  Windows and Linux, and a proper way to remove the program. The zips are still there.
 - **The "Negative" box is now "My picture is black on white"**, with a note on when to use it. MakeIt
   shows every correct card like a negative, because it burns the dark parts, and that made the old
   box easy to tick by mistake.

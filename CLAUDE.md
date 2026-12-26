@@ -12,7 +12,7 @@ tests/CardMakerPro.Tests/    a plain console program with its own few lines of t
 jig/                         make_jig.py and the files it makes
 Examples/                    one folder per example: picture, prompt, .cardtray. .wws files are not in git
 artwork/                     logo (vector), icon, splash and the scenes they were rendered from
-packaging/, publish.*        release zips; docs/build_guide.py prints the PDF guide
+packaging/, publish.*        release zips and installers (Inno Setup, .dmg, .run); docs/build_guide.py prints the PDF guide
 ```
 
 ## Build, run, test

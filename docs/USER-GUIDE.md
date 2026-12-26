@@ -20,6 +20,21 @@ or darker: try one card before making a set.
 
 Read the safety notice. The Lumos Ultra is a Class 4 laser, and safety is your responsibility.
 
+## Installing
+
+Get the installer for your computer from the
+[latest release](https://github.com/LeeGillie/CardMakerPro/releases/latest). It needs no administrator rights.
+
+- **Windows:** run the `Setup.exe`. Card Maker Pro goes in the Start menu, with a desktop shortcut unless you
+  untick it. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**: the
+  program is free and not code-signed.
+- **Mac:** open the `.dmg` and drag the **Card Maker Pro** folder onto **Applications**. The first time, open
+  *System Settings > Privacy & Security* and click **Open Anyway**.
+- **Linux:** run `sh` followed by the name of the `Setup.run` file. It adds a menu entry and a desktop shortcut.
+
+To remove it: *Settings > Apps* on Windows, the Trash on a Mac, `~/.local/opt/CardMakerPro/uninstall.sh` on
+Linux. Your calibration and layouts are kept.
+
 ## Your first cards
 
 1. **Get a picture.** Click **Art prompt for ChatGPT**, say what the picture should show, press

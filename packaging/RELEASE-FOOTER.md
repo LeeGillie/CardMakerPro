@@ -4,27 +4,29 @@
 
 | You are on | Download |
 |---|---|
-| Windows 10/11, ordinary PC | `CardMakerPro-*-win-x64.zip` |
-| Windows on ARM (Surface Pro X, Snapdragon) | `CardMakerPro-*-win-arm64.zip` |
-| Windows, 32-bit | `CardMakerPro-*-win-x86.zip` |
-| Mac with Apple silicon (M1 and later) | `CardMakerPro-*-osx-arm64.zip` |
-| Mac with an Intel processor | `CardMakerPro-*-osx-x64.zip` |
-| Linux, ordinary PC | `CardMakerPro-*-linux-x64.zip` |
-| Linux on ARM (Raspberry Pi 4/5) | `CardMakerPro-*-linux-arm64.zip` |
+| **Windows 10/11, ordinary PC** | `CardMakerPro-*-win-x64-Setup.exe` |
+| Windows on ARM (Surface Pro X, Snapdragon) | `CardMakerPro-*-win-arm64-Setup.exe` |
+| Windows, 32-bit | `CardMakerPro-*-win-x86-Setup.exe` |
+| **Mac with Apple silicon (M1 and later)** | `CardMakerPro-*-osx-arm64.dmg` |
+| Mac with an Intel processor | `CardMakerPro-*-osx-x64.dmg` |
+| **Linux, ordinary PC** | `CardMakerPro-*-linux-x64-Setup.run` |
+| Linux on ARM (Raspberry Pi 4/5) | `CardMakerPro-*-linux-arm64-Setup.run` |
 | Every example, with its MakeIt file (made for our jig) | `CardMakerPro-Examples.zip` |
 | Just the printable jig (STL, 3MF, STEP) | `CardMakerPro-Jig.zip` |
 
-The **user guide** is in every zip, and on its own as `Card-Maker-Pro-User-Guide.pdf`.
+- **Windows:** run Setup. It adds Card Maker Pro to the Start menu and, if you leave the box ticked, puts a
+  shortcut on the desktop. No administrator rights needed. Remove it from *Settings → Apps*.
+- **Mac:** open the disk image and drag the **Card Maker Pro** folder onto **Applications**. It is then in
+  Launchpad; drag it to the Dock to keep it handy. To remove it, drag the folder to the Trash.
+- **Linux:** run `sh CardMakerPro-*-Setup.run`. It adds a menu entry and a desktop shortcut, for your user
+  only, without root. Remove it with `~/.local/opt/CardMakerPro/uninstall.sh`.
 
-Each zip holds one **CardMakerPro** folder: the program with the .NET runtime inside it,
-the user guide, a `README.txt` that walks through starting, updating and removing it, and
-the license. On a Mac the program is a proper `CardMakerPro.app`; on Linux there is an
-optional script that adds it to your application menu. No installer, no dependencies, no
-administrator rights. Delete the folder and the program is gone; your calibration
-and saved layouts stay in your user profile until you delete them too.
+The .NET runtime is inside, so there is nothing else to install. Removing the program leaves your calibration
+and saved layouts in your user profile.
 
-**Unzip it first**, somewhere you can write to: Documents or your home folder, not
-`C:\Program Files`. On Windows, right-click the zip and choose *Extract All…*.
+**Prefer no installer?** The `.zip` for each platform holds the same program in one folder you can put
+anywhere you can write to. The program also uses these files to update itself. Unzip first; do not run it
+from inside the zip. The **user guide** is in every download, and on its own as `Card-Maker-Pro-User-Guide.pdf`.
 
 Supported platforms, and what has been confirmed on each:
 [README](https://github.com/LeeGillie/CardMakerPro#supported-platforms).
@@ -42,7 +44,7 @@ nothing happens at all.
 Card Maker Pro is a free tool and there is no certificate behind it, so your operating system will
 treat it as software from an unidentified developer.
 
-**Windows** shows a blue *"Windows protected your PC"* SmartScreen dialog. Click
+**Windows** shows a blue *"Windows protected your PC"* SmartScreen dialog when you run Setup. Click
 **More info**, then **Run anyway**.
 
 **macOS** refuses the first time. Open *System Settings → Privacy & Security*, scroll down
@@ -50,7 +52,7 @@ and click **Open Anyway** next to the message about CardMakerPro. If it instead 
 app is damaged, that is how macOS words the quarantine on unsigned downloads:
 
 ```
-xattr -dr com.apple.quarantine CardMakerPro.app
+xattr -dr com.apple.quarantine "/Applications/Card Maker Pro/CardMakerPro.app"
 ```
 
 **Linux** does not object.
@@ -61,7 +63,7 @@ xattr -dr com.apple.quarantine CardMakerPro.app
 
 ```
 sha256sum -c SHA256SUMS.txt --ignore-missing                # macOS and Linux
-certutil -hashfile CardMakerPro-*-win-x64.zip SHA256     # Windows, compare by eye
+certutil -hashfile CardMakerPro-*-win-x64-Setup.exe SHA256    # Windows, compare by eye
 ```
 
 ## Safety

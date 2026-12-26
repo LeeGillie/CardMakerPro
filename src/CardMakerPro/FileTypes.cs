@@ -20,6 +20,7 @@ internal static class FileTypes
     {
         if (!OperatingSystem.IsWindows()) return;
         try { RegisterWindows(); } catch (Exception) { /* opening by double-click is a convenience */ }
+        try { TellInstalledVersion(); } catch (Exception) { }
     }
 
     public static void Unregister()
@@ -66,6 +67,17 @@ internal static class FileTypes
         Set(Tray.Extension + @"\OpenWithProgids", ProgId, "");
         Set(Tray.Extension + ThumbnailSlot, null, PictureReader);
         if (changed) SHChangeNotify(0x08000000, 0, 0, 0);                              // SHCNE_ASSOCCHANGED: Explorer looks again
+    }
+
+    /// <summary>After an in-place update, Windows' list of installed apps should show the new version.
+    /// Only for a copy put there by Setup; the key's name is AppId in packaging/windows-setup.iss.</summary>
+    [SupportedOSPlatform("windows")]
+    private static void TellInstalledVersion()
+    {
+        using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\{7D0E6B1C-5B1F-4B0E-9C0A-2F6C1D5A8E43}_is1", writable: true);
+        if (k?.GetValue("InstallLocation") is not string at || Path.GetDirectoryName(Environment.ProcessPath) is not { } here) return;
+        if (!string.Equals(Path.TrimEndingDirectorySeparator(at), here, StringComparison.OrdinalIgnoreCase)) return;
+        if (k.GetValue("DisplayVersion") as string != BuildInfo.Version) k.SetValue("DisplayVersion", BuildInfo.Version);
     }
 
     [DllImport("shell32.dll")] private static extern void SHChangeNotify(int what, uint flags, nint a, nint b);

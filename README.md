@@ -33,9 +33,9 @@ photographs of each are in that folder.
 
 ## Get started
 
-1. Download the zip for your computer from the
-   [latest release](https://github.com/LeeGillie/CardMakerPro/releases/latest) and unzip it. There is
-   nothing to install.
+1. Download the installer for your computer from the
+   [latest release](https://github.com/LeeGillie/CardMakerPro/releases/latest) and run it. It adds Card Maker
+   Pro to your menu, with a desktop shortcut on Windows and Linux. There are plain zips too.
 2. Read the [User Guide](docs/USER-GUIDE.md).
 3. Get card blanks. The settings were made with
    [Marspark 300 Pcs Metal Business Cards, Black (Amazon)](https://www.amazon.com/dp/B0BBMPXHSX). Other black

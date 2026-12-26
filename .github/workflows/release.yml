@@ -1,5 +1,5 @@
-# Publishes Card Maker Pro for seven platforms and attaches the zips, the user guide PDF and
-# the checksums to a GitHub Release.
+# Publishes Card Maker Pro for seven platforms and attaches the installers, the zips, the user guide
+# PDF and the checksums to a GitHub Release.
 #
 # Triggered by pushing a version tag that matches <Version> in Directory.Build.props:
 #
@@ -16,6 +16,9 @@
 # updater (src/CardMakerPro/Updates/UpdateService.cs), which finds its platform's zip on the
 # latest release by name and verifies it against the digest GitHub publishes for the asset,
 # with SHA256SUMS.txt as the fallback. Rename either and every installed copy stops updating.
+#
+# Each zip is also wrapped in an installer: a Setup.exe (packaging/windows-setup.iss), a .dmg
+# (make_dmg.sh) or a Setup.run (make_linux_installer.sh). The updater uses only the zips.
 #
 # Windows and Linux cross-compile on one Linux runner. macOS builds on a macOS runner, because
 # Apple silicon will not run unsigned native code at all: the .app is signed ad hoc there.
@@ -143,15 +146,121 @@ jobs:
           codesign --verify --strict --verbose=2 smoke/CardMakerPro/CardMakerPro.app
           smoke/CardMakerPro/CardMakerPro.app/Contents/MacOS/CardMakerPro --version
 
+      # Installed, started and removed for real, as a new user with a desktop.
+      - name: Linux installer
+        if: startsWith(matrix.rid, 'linux-')
+        run: |
+          packaging/make_linux_installer.sh "dist/${{ steps.bundle.outputs.zip }}"
+          [ "${{ matrix.rid }}" = linux-x64 ] || exit 0
+          u="$RUNNER_TEMP/new user"; mkdir -p "$u/Desktop"
+          env HOME="$u" XDG_DATA_HOME= XDG_CONFIG_HOME= sh dist/*-Setup.run
+          test -f "$u/Desktop/card-maker-pro.desktop"
+          test -f "$u/.local/share/applications/card-maker-pro.desktop"
+          env HOME="$u" "$u/.local/opt/CardMakerPro/CardMakerPro" --version | grep -qx "CardMakerPro ${{ steps.bundle.outputs.version }}"
+          env HOME="$u" XDG_DATA_HOME= XDG_CONFIG_HOME= "$u/.local/opt/CardMakerPro/uninstall.sh"
+          test ! -e "$u/.local/opt/CardMakerPro"
+          test ! -e "$u/Desktop/card-maker-pro.desktop"
+
+      - name: Mac disk image
+        if: startsWith(matrix.rid, 'osx-')
+        run: |
+          packaging/make_dmg.sh "dist/${{ steps.bundle.outputs.zip }}"
+          hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/dmg" dist/*.dmg
+          test -L "$RUNNER_TEMP/dmg/Applications"
+          codesign --verify --strict "$RUNNER_TEMP/dmg/Card Maker Pro/CardMakerPro.app"
+          if [ "${{ matrix.rid }}" = osx-arm64 ]; then
+            cp -R "$RUNNER_TEMP/dmg/Card Maker Pro" "$RUNNER_TEMP/installed"
+            "$RUNNER_TEMP/installed/CardMakerPro.app/Contents/MacOS/CardMakerPro" --version | grep -qx "CardMakerPro ${{ steps.bundle.outputs.version }}"
+          fi
+          hdiutil detach -quiet "$RUNNER_TEMP/dmg"
+
       - uses: actions/upload-artifact@v7
         with:
           name: CardMakerPro-${{ matrix.rid }}
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*.dmg
+            dist/*-Setup.run
+          if-no-files-found: error
+
+  windows-setup:
+    name: Windows installers
+    needs: publish
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: CardMakerPro-win-*
+          path: zips
+          merge-multiple: true
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Host }
+          if (-not (Test-Path $iscc)) { throw "Inno Setup is not there: $iscc" }
+          $version = ([xml](Get-Content Directory.Build.props)).SelectSingleNode('//Version').InnerText
+          foreach ($rid in 'win-x64', 'win-x86', 'win-arm64') {
+            python -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "zips/CardMakerPro-$version-$rid.zip" "unzipped/$rid"
+            & $iscc /Q "/DVersion=$version" "/DRid=$rid" "/DSource=$PWD\unzipped\$rid\CardMakerPro" "/O$PWD\setup" packaging\windows-setup.iss
+            if ($LASTEXITCODE) { throw "Inno Setup failed for $rid" }
+          }
+          Get-ChildItem setup | Format-Table Name, Length
+
+      # What a user gets: the program, both shortcuts and the entry in the list of apps, and none of it
+      # once it is removed. (The ARM one can only be built here, not run.)
+      - name: Install, start and remove
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = ([xml](Get-Content Directory.Build.props)).SelectSingleNode('//Version').InnerText
+          $app = "$env:LOCALAPPDATA\Programs\Card Maker Pro"
+          $links = "$([Environment]::GetFolderPath('Desktop'))\Card Maker Pro.lnk", "$([Environment]::GetFolderPath('Programs'))\Card Maker Pro.lnk"
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7D0E6B1C-5B1F-4B0E-9C0A-2F6C1D5A8E43}_is1'
+          foreach ($rid in 'win-x64', 'win-x86') {
+            $p = Start-Process "setup\CardMakerPro-$version-$rid-Setup.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="desktopicon"' -Wait -PassThru
+            if ($p.ExitCode) { throw "$rid Setup ended with $($p.ExitCode)" }
+            foreach ($l in $links) {
+              if (-not (Test-Path $l)) { throw "No shortcut: $l" }
+              $to = (New-Object -ComObject WScript.Shell).CreateShortcut($l).TargetPath
+              if ($to -ne "$app\CardMakerPro.exe") { throw "$l goes to $to" }
+            }
+            if ((Get-ItemProperty $key).DisplayVersion -ne $version) { throw 'Not in the list of apps' }
+            $trays = @(Get-ChildItem "$app\Examples" -Recurse -Filter *.cardtray).Count
+            if ($trays -lt 1) { throw 'No examples' }
+
+            # A normal start: it registers .cardtray files, and puts right a version left by an update.
+            Set-ItemProperty $key DisplayVersion '0.0.1'
+            $run = Start-Process "$app\CardMakerPro.exe" '--no-update-check' -PassThru
+            Start-Sleep 25
+            if ($run.HasExited) { throw "The program closed by itself with $($run.ExitCode)" }
+            Stop-Process $run
+            $open = (Get-ItemProperty 'HKCU:\Software\Classes\CardMakerPro.Tray\shell\open\command').'(default)'
+            if ($open -notlike "*$app\CardMakerPro.exe*") { throw ".cardtray opens with $open" }
+            if ((Get-ItemProperty $key).DisplayVersion -ne $version) { throw 'The listed version was not put right' }
+            Start-Sleep 3
+
+            $p = Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+            Start-Sleep 5
+            foreach ($gone in $links + "$app\CardMakerPro.exe" + $key + 'HKCU:\Software\Classes\CardMakerPro.Tray') {
+              if (Test-Path $gone) { throw "Left behind: $gone" }
+            }
+            "$rid installed, ran and was removed ($trays example trays)"
+          }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CardMakerPro-windows-setup
+          path: setup/*.exe
           if-no-files-found: error
 
   release:
     name: Create the release
-    needs: [guide, publish]
+    needs: [guide, publish, windows-setup]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
     permissions:
