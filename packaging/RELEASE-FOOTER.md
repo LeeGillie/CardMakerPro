@@ -44,6 +44,9 @@ nothing happens at all.
 Card Maker Pro is a free tool and there is no certificate behind it, so your operating system will
 treat it as software from an unidentified developer.
 
+**Edge or Chrome** may say the installer *"isn't commonly downloaded"*. In the list of downloads, open the
+**…** menu and choose **Keep**, then **Keep anyway**.
+
 **Windows** shows a blue *"Windows protected your PC"* SmartScreen dialog when you run Setup. Click
 **More info**, then **Run anyway**.
 

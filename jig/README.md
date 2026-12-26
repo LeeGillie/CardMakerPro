@@ -1,5 +1,8 @@
 # The six-card jig
 
+> **Not proven yet.** This jig has been checked as a model but not printed and used. Its built-in positions
+> come from cards measured in another jig. Calibrate it on spare cards first, and tell us how it fits.
+
 Holds six credit-card-size cards (85.5 × 54 mm, about 0.18 mm thick) on the WeCreat Lumos Ultra
 bed, so one MakeIt file engraves all six. Designed by Isotope NW for Card Maker Pro. MIT
 license: print it, change it, share it.

@@ -26,7 +26,7 @@ Get the installer for your computer from the
 [latest release](https://github.com/LeeGillie/CardMakerPro/releases/latest). It needs no administrator rights.
 
 - **Windows:** run the `Setup.exe`. Card Maker Pro goes in the Start menu, with a desktop shortcut unless you
-  untick it. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**: the
+  untick it. If the browser says the file "isn't commonly downloaded", choose **Keep** in its **…** menu. If a blue "Windows protected your PC" box appears, click **More info**, then **Run anyway**: the
   program is free and not code-signed.
 - **Mac:** open the `.dmg` and drag the **Card Maker Pro** folder onto **Applications**. The first time, open
   *System Settings > Privacy & Security* and click **Open Anyway**.

@@ -13,7 +13,11 @@ photographs of each are in that folder.
 
 ![The six-card tray](docs/images/main.png)
 
-> Status: 0.1, not yet released. See [TODO.md](TODO.md) for what is still to be proven.
+**[Download the latest release](https://github.com/LeeGillie/CardMakerPro/releases/latest)** ·
+[All releases](https://github.com/LeeGillie/CardMakerPro/releases)
+
+> An early version. Cards have been engraved from its files, using the MakerWorld jig. **Our own jig has not
+> been printed and tried yet**, so calibrate it on spare cards before a real set. See [TODO.md](TODO.md).
 
 ## What it does
 
