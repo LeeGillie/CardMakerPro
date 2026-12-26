@@ -8,8 +8,8 @@ Photo-quality engraved cards on black anodized aluminum, six at a time, for the 
 **WeCreat Lumos Ultra**. Load your pictures, add lettering and a QR code if you want them, fill the
 six slots, and write a MakeIt project that is ready to run.
 
-The cards above are real ones, engraved from the [Samples](Examples/Samples) tray, except the last, which
-is the back of a set of club cards. Close-up photographs of each are in the same folder.
+The cards above are real ones, the same six as in the [Samples](Examples/Samples) tray. Close-up
+photographs of each are in that folder.
 
 ![The six-card tray](docs/images/main.png)
 
