@@ -35,7 +35,7 @@ on:
         type: boolean
         default: true
       draft:
-        description: 'Also put everything in a draft release, which only the owner can see, to try the installers'
+        description: 'Prepare the release as a draft only the owner can see: try the installers, then press Publish'
         type: boolean
         default: false
 
@@ -283,6 +283,7 @@ jobs:
       - name: Release notes
         run: |
           version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)"
+          echo "version=$version" >> "$GITHUB_ENV"
           python3 packaging/release_notes.py "$version" > notes.md
           cat notes.md
 
@@ -312,21 +313,23 @@ jobs:
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      # Files in a draft download as they are, where workflow artefacts always come wrapped in a zip.
-      # Its made-up tag is never created, and the updater does not see drafts.
+      # A draft is the whole release, waiting for its owner to press Publish; that makes the tag too.
+      # Its files download as they are, where workflow artefacts always come wrapped in a zip.
       - name: Create the draft
         if: inputs.draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "trial-${{ github.run_number }}" staged/* --draft --target "$GITHUB_SHA" \
-            --title "Trial build ${{ github.run_number }}, not a release" --notes-file notes.md
+          gh release create "v$version" staged/* --draft --target "$GITHUB_SHA" \
+            --title "Card Maker Pro $version" --notes-file notes.md
 
       - name: Create the release
         if: ${{ !inputs.draft }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Publishing a draft makes the tag, which starts this workflow again: nothing is left to do.
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then echo "Already published."; exit 0; fi
           gh release create "${GITHUB_REF_NAME}" staged/* \
             --title "Card Maker Pro ${GITHUB_REF_NAME#v}" \
             --notes-file notes.md \
