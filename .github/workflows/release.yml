@@ -34,6 +34,10 @@ on:
         description: 'Build and upload artefacts without creating a release'
         type: boolean
         default: true
+      draft:
+        description: 'Also put everything in a draft release, which only the owner can see, to try the installers'
+        type: boolean
+        default: false
 
 env:
   DOTNET_NOLOGO: 'true'
@@ -262,7 +266,7 @@ jobs:
     name: Create the release
     needs: [guide, publish, windows-setup]
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    if: (startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push') || inputs.draft
     permissions:
       contents: write
 
@@ -278,7 +282,8 @@ jobs:
       # shows), then the evergreen download and safety notes.
       - name: Release notes
         run: |
-          python3 packaging/release_notes.py "${GITHUB_REF_NAME#v}" > notes.md
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)"
+          python3 packaging/release_notes.py "$version" > notes.md
           cat notes.md
 
       # Unsigned builds make checksums worth more than usual: they are the only way a user can
@@ -307,7 +312,18 @@ jobs:
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
+      # Files in a draft download as they are, where workflow artefacts always come wrapped in a zip.
+      # Its made-up tag is never created, and the updater does not see drafts.
+      - name: Create the draft
+        if: inputs.draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "trial-${{ github.run_number }}" staged/* --draft --target "$GITHUB_SHA" \
+            --title "Trial build ${{ github.run_number }}, not a release" --notes-file notes.md
+
       - name: Create the release
+        if: ${{ !inputs.draft }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
