@@ -1,0 +1,35 @@
+<!doctype html><style>body{margin:0;background:#0b0c12;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {STLLoader} from 'three/addons/loaders/STLLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search),mode=q.get('m')||'splash';const W=innerWidth,H=innerHeight;
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=mode=='splash'?1.0:1.35;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color(mode=='splash'?0x07080d:0x20232d);if(mode=='splash')s.fog=new T.Fog(0x07080d,330,620);
+s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=mode=='splash'?.16:.55;
+const cam=new T.PerspectiveCamera(mode=='splash'?30:28,W/H,1,2000);
+if(mode=='splash'){cam.position.set(-118,218,262);cam.lookAt(-66,-6,8)}else{cam.position.set(-70,300,310);cam.lookAt(0,-4,8)}
+const key=new T.DirectionalLight(0xfff1e0,mode=='splash'?1.1:2);key.position.set(120,260,90);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-170,right:170,top:170,bottom:-170});key.shadow.radius=5;s.add(key);
+const rim=new T.DirectionalLight(0x7a5cff,mode=='splash'?1.4:.4);rim.position.set(-200,90,-160);s.add(rim);
+const L=new STLLoader(),load=u=>L.loadAsync(u);
+const [a,b]=await Promise.all([load('Jig.stl'),load('Lettering.stl')]);
+const g=new T.Group();s.add(g);g.rotation.x=-Math.PI/2;
+const pm=new T.MeshStandardMaterial({color:0x2a2f3c,roughness:.62,metalness:.05}),lm=new T.MeshStandardMaterial({color:0xf2a33a,roughness:.5});
+for(const [x,m] of[[a,pm],[b,lm]]){const o=new T.Mesh(x,m);o.position.set(-103.5,-103.5,0);o.castShadow=o.receiveShadow=true;g.add(o)}
+const fl=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.MeshStandardMaterial({color:mode=='splash'?0x0c0e16:0x2a2e3a,roughness:.7}));fl.rotation.x=-Math.PI/2;fl.position.y=-.1;fl.receiveShadow=true;s.add(fl);
+const tex=await new T.TextureLoader().loadAsync('card.png');tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=16;
+const PU=[-88.98,2.47],PV=[-93.25,-27.25,38.75];const full=mode=='splash'?[0,1,2]:[1,3];const blank=mode=='splash'?[4,5]:[];const part=mode=='splash'?3:-1;
+const sh=new T.Shape();{const w=85.5,h=54,R=3;sh.moveTo(R,0);sh.lineTo(w-R,0);sh.quadraticCurveTo(w,0,w,R);sh.lineTo(w,h-R);sh.quadraticCurveTo(w,h,w-R,h);sh.lineTo(R,h);sh.quadraticCurveTo(0,h,0,h-R);sh.lineTo(0,R);sh.quadraticCurveTo(0,0,R,0)}
+for(let i=0;i<6;i++){if(!full.includes(i)&&!blank.includes(i)&&i!=part)continue;const u=PU[i%2],v=PV[i>>1];
+ const c=new T.Mesh(new T.ShapeGeometry(sh,12),new T.MeshStandardMaterial({color:0x08080a,roughness:.75,metalness:.2}));c.position.set(u,-v-54,4.88);c.receiveShadow=true;g.add(c);
+ if(blank.includes(i))continue;const f=i==part?.52:1;const pg=new T.PlaneGeometry(84,52.5*f);const uv=pg.attributes.uv;for(let k=0;k<uv.count;k++)uv.setY(k,1-f+uv.getY(k)*f);
+ const m=new T.Mesh(pg,new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:mode=='splash'?.62:.8,roughness:.5,transparent:true,blending:T.AdditiveBlending}));m.position.set(u+42.75,-v-.75-26.25*f,4.93);g.add(m)}
+if(mode=='splash'){const x=PU[1]+31,z=PV[1]+.75+52.5*.52,P=new T.Vector3(x,5,z);
+ const bm=(R,o,c)=>{const h=400,m=new T.Mesh(new T.CylinderGeometry(R,R*.6,h,24,1,true),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));m.position.set(P.x,P.y+h/2,P.z);s.add(m)};
+ bm(.45,1,0xf3eaff);bm(1.1,.55,0x9a6bff);bm(2.4,.2,0x7a3cff);bm(5,.07,0x6a2cff);
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d'),gr=cx.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,250,255,1)');gr.addColorStop(.08,'rgba(214,190,255,.95)');gr.addColorStop(.3,'rgba(120,60,255,.35)');gr.addColorStop(1,'rgba(80,20,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),blending:T.AdditiveBlending,depthTest:false,fog:false}));sp.position.copy(P).add(new T.Vector3(0,1,0));sp.scale.set(52,52,1);s.add(sp);
+ const pl=new T.PointLight(0x8a4dff,5200,170,2);pl.position.copy(P).add(new T.Vector3(0,16,0));s.add(pl);
+ const n=90,ps=[];for(let i=0;i<n;i++){const an=Math.random()*6.28,e=Math.random(),R=3+22*e*Math.random();ps.push(P.x+Math.cos(an)*R,P.y+Math.random()*24*(1-e*.4),P.z+Math.sin(an)*R)}
+ const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(ps,3));s.add(new T.Points(bg,new T.PointsMaterial({map:new T.CanvasTexture(cv),color:0xe2ccff,size:2.4,transparent:true,blending:T.AdditiveBlending,depthWrite:false})))}
+r.render(s,cam);document.title='done';
+</script>

@@ -1,0 +1,16 @@
+* text=auto
+*.cs text eol=crlf
+*.axaml text eol=crlf
+*.csproj text eol=crlf
+*.slnx text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.icns binary
+*.stl binary
+*.3mf binary
+*.pdf binary
+*.step binary
+*.cardtray binary

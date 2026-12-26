@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A plain program, no test framework: dotnet run in tests/CardMakerPro.Tests -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>CardMakerPro.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CardMakerPro.Core\CardMakerPro.Core.csproj" />
+    <!-- The updater is tested from its source, so the tests need no window system. -->
+    <Compile Include="..\..\src\CardMakerPro\Updates\*.cs" Link="Updates\%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\CardMakerPro\BuildInfo.cs" Link="BuildInfo.cs" />
+    <Compile Include="..\..\src\CardMakerPro\AppPreferences.cs" Link="AppPreferences.cs" />
+    <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="CardMakerPro.CHANGELOG.md" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="$(HarfBuzzSharpVersion)" />
+  </ItemGroup>
+</Project>

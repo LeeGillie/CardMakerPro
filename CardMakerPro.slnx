@@ -1,0 +1,62 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="SAFETY.md" />
+    <File Path="THIRD-PARTY-NOTICES.md" />
+    <File Path="TODO.md" />
+    <File Path="publish.ps1" />
+    <File Path="publish.sh" />
+  </Folder>
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/build.yml" />
+    <File Path=".github/workflows/release.yml" />
+  </Folder>
+  <Folder Name="/artwork/">
+    <File Path="artwork/README.md" />
+    <File Path="artwork/icon-1024.png" />
+    <File Path="artwork/icon.svg" />
+    <File Path="artwork/isotopenw-logo.svg" />
+    <File Path="artwork/make_sample_art.py" />
+    <File Path="artwork/splash-1920x1080.png" />
+    <File Path="artwork/splash-layout.html" />
+    <File Path="artwork/splash-scene.html" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/USER-GUIDE.md" />
+    <File Path="docs/build_guide.py" />
+  </Folder>
+  <Folder Name="/docs/images/">
+    <File Path="docs/images/calibrate.png" />
+    <File Path="docs/images/editor.png" />
+    <File Path="docs/images/jig.jpg" />
+    <File Path="docs/images/lettering.png" />
+    <File Path="docs/images/main.png" />
+  </Folder>
+  <Folder Name="/jig/">
+    <File Path="jig/Card Maker Pro - 6 Card Jig (no lettering).step" />
+    <File Path="jig/Card Maker Pro - 6 Card Jig.3mf" />
+    <File Path="jig/Card Maker Pro - 6 Card Jig.stl" />
+    <File Path="jig/README.md" />
+    <File Path="jig/make_jig.py" />
+  </Folder>
+  <Folder Name="/packaging/">
+    <File Path="packaging/CardMakerPro.icns" />
+    <File Path="packaging/README.txt" />
+    <File Path="packaging/RELEASE-FOOTER.md" />
+    <File Path="packaging/install-menu-entry.sh" />
+    <File Path="packaging/make_bundle.py" />
+    <File Path="packaging/release_notes.py" />
+  </Folder>
+  <Folder Name="/tools/">
+    <File Path="tools/check_solution.py" />
+  </Folder>
+  <Project Path="src/CardMakerPro.Core/CardMakerPro.Core.csproj" />
+  <Project Path="src/CardMakerPro/CardMakerPro.csproj" DefaultStartup="true" />
+  <Project Path="tests/CardMakerPro.Tests/CardMakerPro.Tests.csproj" />
+</Solution>

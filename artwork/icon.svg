@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33276b"/><stop offset="1" stop-color="#12101f"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d12"/><stop offset="1" stop-color="#50525e"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48cff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#d9c2ff"/><stop offset=".45" stop-color="#8a4dff" stop-opacity=".55"/><stop offset="1" stop-color="#8a4dff" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect x="120" y="346" width="784" height="490" rx="44"/></clipPath>
+</defs>
+<rect x="24" y="24" width="976" height="976" rx="216" fill="url(#bg)"/>
+<rect x="172" y="268" width="680" height="200" rx="44" fill="#f2a33a" opacity=".55"/>
+<rect x="146" y="306" width="732" height="200" rx="44" fill="#f2a33a"/>
+<g clip-path="url(#c)">
+<rect x="120" y="346" width="784" height="490" fill="url(#sky)"/>
+<circle cx="316" cy="500" r="84" fill="#f4f4f6"/>
+<path d="M120 716 280 612 400 690 604 440 742 610 806 556 904 660V836H120Z" fill="#8f929f"/>
+<path d="M604 440 742 610 690 640 640 584 596 640 548 600 506 636 470 604Z" fill="#fff"/>
+<path d="M120 790 300 706 470 776 640 700 904 790V836H120Z" fill="#17171d"/>
+</g>
+<rect x="124" y="350" width="776" height="482" rx="40" fill="none" stroke="#000" stroke-width="12"/>
+<path d="M592 24H616L611 440H597Z" fill="url(#beam)"/>
+<path d="M572 24H636L614 440H594Z" fill="#a06bff" opacity=".45"/>
+<circle cx="604" cy="440" r="150" fill="url(#glow)"/>
+</svg>

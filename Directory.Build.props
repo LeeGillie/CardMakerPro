@@ -1,0 +1,31 @@
+<Project>
+  <!-- Shared settings for every project in the solution. Published builds are self-contained,
+       so users never install a runtime. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Authors>Lee Gillie</Authors>
+    <Company>Isotope NW</Company>
+    <Copyright>Copyright (c) 2026 Lee Gillie</Copyright>
+    <Version>0.1.1</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <!-- Single source of truth for dependency versions. SkiaSharp and HarfBuzzSharp must match
+       the versions Avalonia itself is built against. -->
+  <PropertyGroup>
+    <AvaloniaVersion>11.3.20</AvaloniaVersion>
+    <SkiaSharpVersion>2.88.9</SkiaSharpVersion>
+    <HarfBuzzSharpVersion>8.3.1.1</HarfBuzzSharpVersion>
+  </PropertyGroup>
+
+  <!-- Building over a network share (Benchy opening \\cortex\D\...): no .exe launchers, because
+       copying a fresh unsigned .exe onto Cortex over the share is refused. -->
+  <PropertyGroup Condition="$(MSBuildProjectDirectory.StartsWith('\\'))">
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+</Project>

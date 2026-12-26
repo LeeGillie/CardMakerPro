@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>CardMakerPro</AssemblyName>
+    <RootNamespace>CardMakerPro</RootNamespace>
+    <Product>Card Maker Pro</Product>
+    <AssemblyTitle>Card Maker Pro</AssemblyTitle>
+    <Description>Photo-quality cards for the WeCreat Lumos Ultra, six at a time.</Description>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\cardmakerpro.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Sized copies of the pictures in /artwork. -->
+    <EmbeddedResource Include="Assets\*.png;Assets\*.jpg;Assets\*.ico" LogicalName="CardMakerPro.Assets.%(Filename)%(Extension)" />
+    <!-- The printable jig, saved to a folder by "Get the jig files". -->
+    <EmbeddedResource Include="..\..\jig\*.stl;..\..\jig\*.3mf;..\..\jig\README.md" LogicalName="CardMakerPro.Jig.%(Filename)%(Extension)" />
+    <!-- The card shown by the demo option. All the examples are in /Examples, copied beside the program by make_bundle.py. -->
+    <EmbeddedResource Include="..\..\Examples\Moonlit Mountains\*.jpg" LogicalName="CardMakerPro.Samples.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!--
+    Release notes, shown in the program (What's new) and offered once after an update.
+    CHANGELOG.md is updated before every release; "CardMakerPro (whats-new option)" exits 1 when
+    its newest section is not this Version, and the release workflow runs it.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="CardMakerPro.CHANGELOG.md" />
+    <!-- The safety notice every user accepts once (Views/SafetyWindow). -->
+    <EmbeddedResource Include="..\..\SAFETY.md" LogicalName="CardMakerPro.SAFETY.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CardMakerPro.Core\CardMakerPro.Core.csproj" />
+  </ItemGroup>
+
+</Project>

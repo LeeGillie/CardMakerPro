@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+*.user
+.vs/
+TestResults/
+
+# Windows thumbnail cache
+Thumbs.db
+
+# Local scratch
+_shot.jpg
+*.tmp
+*.unreadable-*
+
+# Private working notes (vendor-confidential material never goes in the repo)
+PRIVATE-*.md
+__pycache__/
+
+# MakeIt files made from the examples: large, and the release makes them again from the trays
+Examples/**/*.wws

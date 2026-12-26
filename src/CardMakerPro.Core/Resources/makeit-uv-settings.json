@@ -1,0 +1,118 @@
+{
+  "cut": {
+    "power": 1,
+    "speed": 2,
+    "repeat": 1,
+    "strengthCutting": false,
+    "breakPointObj": {
+      "breakPointNum": 2,
+      "breakPointSize": 0.4,
+      "isBreakPoint": false,
+      "isAutoBreakPoint": true
+    },
+    "zDown": {
+      "enable": false,
+      "distance": 0.01,
+      "gapLayer": 1
+    },
+    "frequency": 48,
+    "pulseWidth": 200,
+    "cutMode": "default",
+    "cutModeParams": {
+      "lineDesity": 20,
+      "distance": 0.4
+    }
+  },
+  "engrave": {
+    "power": 1,
+    "speed": 200,
+    "repeat": 1,
+    "frequency": 48,
+    "pulseWidth": 200
+  },
+  "fillEngrave": {
+    "power": 20,
+    "speed": 250,
+    "repeat": 1,
+    "lineDesity": 400,
+    "dpi": 254,
+    "oneWayScan": true,
+    "advanced": {
+      "processAngle": 0,
+      "processDirection": "fixed",
+      "enableCross": false,
+      "enablePause": false,
+      "pauseDuration": 0.1
+    },
+    "zDown": {
+      "enable": false,
+      "distance": 0.01,
+      "gapLayer": 1
+    },
+    "frequency": 50,
+    "pulseWidth": 200,
+    "isOffsetFill": false
+  },
+  "bitmapEngrave": {
+    "power": 20,
+    "speed": 2,
+    "repeat": 1,
+    "lineDesity": 400,
+    "dpi": 1016,
+    "oneWayScan": true,
+    "dotDuration": 100,
+    "advanced": {
+      "processAngle": 0,
+      "processDirection": "fixed",
+      "enableCross": false,
+      "enablePause": false,
+      "pauseDuration": 0.1
+    },
+    "frequency": 50,
+    "pulseWidth": 200,
+    "imgRevertMode": "jarvis"
+  },
+  "emboss": {
+    "power": 0,
+    "speed": 2,
+    "repeat": 1,
+    "frequency": 48,
+    "pulseWidth": 200,
+    "lineDesity": 100,
+    "advanced": {
+      "processAngle": 0
+    },
+    "embossParams": {
+      "distance": 0.01,
+      "layer": 1,
+      "sliceNumber": 10,
+      "mode": "concave",
+      "angleType": "autoPlanning",
+      "cleanPower": 0,
+      "cleanSpeed": 2,
+      "cleanRepeat": 1,
+      "cleanLayer": 1,
+      "pulseWidth": 200,
+      "frequency": 48,
+      "lineDesity": 100,
+      "processingCompleted": true,
+      "processAngle": 0,
+      "zDownSwitch": true,
+      "cleanSwitch": false
+    }
+  },
+  "crystal": {
+    "power": 100,
+    "speed": 100,
+    "dotDuration": 70,
+    "frequency": 80,
+    "zDpi": 508,
+    "xyDpi": 508
+  },
+  "crystal25DParams": {
+    "power": 100,
+    "speed": 100,
+    "distance": 0.01,
+    "sliceNumber": 10
+  }
+}
